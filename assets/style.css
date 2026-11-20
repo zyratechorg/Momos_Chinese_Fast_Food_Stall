@@ -79,7 +79,6 @@ html[data-theme="dark"] .premium-service-card,html[data-theme="dark"] .steps-gri
 .main-nav>a:not(.nav-order):hover::after,.main-nav>a:not(.nav-order):focus-visible::after,.main-nav>a:not(.nav-order).active::after{transform:scaleX(1)}
 html[data-theme="dark"] .main-nav>a:not(.nav-order){color:#f5f0e8!important}
 html[data-theme="dark"] .main-nav>a:not(.nav-order):hover,html[data-theme="dark"] .main-nav>a:not(.nav-order):focus-visible,html[data-theme="dark"] .main-nav>a:not(.nav-order).active{color:#ff8874!important}
-html[data-theme="dark"] .main-nav{background:var(--surface)}
 /* Buttons stay clean: no decorative arrow inside CTA labels. */
 .btn,.nav-order{gap:8px;text-decoration:none}
 .btn::before,.nav-order::before{content:none!important}
@@ -115,19 +114,25 @@ img{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:
 .footer-social a{width:38px;height:38px;border:1px solid #ffffff42;border-radius:50%;display:grid;place-items:center;color:#f7d59c;background:#ffffff0b;transition:transform .25s,background .25s,border-color .25s,color .25s}
 .footer-social svg{width:18px;height:18px;fill:currentColor;stroke:none}
 .footer-social a:hover,.footer-social a:focus-visible{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-4px)}
-/* Make navigation hover states high contrast in both themes. */
-.main-nav>a:not(.nav-order){display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 11px!important;border-radius:10px;color:var(--ink)!important;opacity:1!important;transition:color .2s,background .2s,transform .2s}
-.main-nav>a:not(.nav-order)::after{display:none!important}
-.main-nav>a:not(.nav-order):hover,.main-nav>a:not(.nav-order):focus-visible{background:var(--red)!important;color:#fff!important;transform:translateY(-1px)}
-.main-nav>a:not(.nav-order).active{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)!important}
-.main-nav>a:not(.nav-order).active:hover,.main-nav>a:not(.nav-order).active:focus-visible{background:var(--red)!important;color:#fff!important}
-html[data-theme="dark"] .main-nav>a:not(.nav-order){color:#f5f0e8!important}
-html[data-theme="dark"] .main-nav>a:not(.nav-order).active{background:#c9342730;color:#ff9a87!important}
-html[data-theme="dark"] .main-nav>a:not(.nav-order):hover,html[data-theme="dark"] .main-nav>a:not(.nav-order):focus-visible,html[data-theme="dark"] .main-nav>a:not(.nav-order).active:hover,html[data-theme="dark"] .main-nav>a:not(.nav-order).active:focus-visible{background:var(--red)!important;color:#fff!important}
-.tool-btn{min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;line-height:1}
-#themeToggle{font-size:14px}
-#rtlToggle{font-size:11px;font-weight:800;letter-spacing:.04em}
-.nav-order{color:#fff!important;background:linear-gradient(135deg,#e64a35,#b92320)!important;border-radius:12px 12px 12px 3px;padding:12px 19px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 5px 0 rgba(125,31,25,.18);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* Clean, minimal header navigation without separate background fills and with balanced gaps */
+.main-nav{display:flex;align-items:center;gap:clamp(16px,1.8vw,26px);background:transparent!important}
+.main-nav>a:not(.nav-order){display:inline-flex;align-items:center;justify-content:center;height:40px;min-height:40px;padding:0 2px!important;line-height:1;font-size:12.5px;border-radius:6px;background:transparent!important;color:var(--ink)!important;opacity:.86;transition:color .2s ease,opacity .2s ease}
+.main-nav>a:not(.nav-order)::after{content:""!important;display:block!important;position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.main-nav>a:not(.nav-order):hover,.main-nav>a:not(.nav-order):focus-visible,.main-nav>a:not(.nav-order).active,.main-nav>a:not(.nav-order).active:hover,.main-nav>a:not(.nav-order).active:focus-visible{background:transparent!important;color:var(--red)!important;opacity:1;transform:none}
+.main-nav>a:not(.nav-order):hover::after,.main-nav>a:not(.nav-order):focus-visible::after,.main-nav>a:not(.nav-order).active::after{transform:scaleX(1)}
+html[data-theme="dark"] .main-nav{background:transparent!important}
+html[data-theme="dark"] .main-nav>a:not(.nav-order){color:#f5f0e8!important;background:transparent!important}
+html[data-theme="dark"] .main-nav>a:not(.nav-order):hover,html[data-theme="dark"] .main-nav>a:not(.nav-order):focus-visible,html[data-theme="dark"] .main-nav>a:not(.nav-order).active,html[data-theme="dark"] .main-nav>a:not(.nav-order).active:hover,html[data-theme="dark"] .main-nav>a:not(.nav-order).active:focus-visible{background:transparent!important;color:#ff8874!important}
+html[data-theme="dark"] .main-nav>a:not(.nav-order)::after{background:#ff8874}
+
+/* Consistent exact 40px height across header buttons, and identical 42x40 dimensions for theme & RTL toggles */
+.nav-tools{display:inline-flex;align-items:center;gap:8px;margin-inline-start:clamp(4px,.6vw,10px);flex-shrink:0}
+.tool-btn{width:42px;height:40px;min-width:42px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:10px;line-height:1;flex-shrink:0}
+.tool-btn:hover{border-color:var(--red);color:var(--red)}
+#themeToggle{font-size:15px}
+#rtlToggle{font-size:11px;font-weight:800;letter-spacing:.03em}
+.nav-order{height:40px;min-height:40px;box-sizing:border-box;color:#fff!important;background:linear-gradient(135deg,#e64a35,#b92320)!important;border-radius:12px 12px 12px 3px;padding:0 18px!important;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 3px 0 rgba(125,31,25,.18);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+html[dir="rtl"] .nav-order{border-radius:12px 12px 3px 12px}
 .nav-order:hover,.nav-order:focus-visible{background:linear-gradient(135deg,#cf3824,#9f1a18)!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 7px 18px rgba(185,35,32,.35)}
 html[data-theme="dark"] .nav-order{background:linear-gradient(135deg,#ff7767,#e45a4b)!important;color:#fff!important}
 html[data-theme="dark"] .nav-order:hover,html[data-theme="dark"] .nav-order:focus-visible{background:linear-gradient(135deg,#e45a4b,#c43e31)!important;color:#fff!important}
@@ -146,11 +151,15 @@ img{max-width:100%}
  :root{--header-h:104px}
  .nav-wrap{gap:14px}.brand b{font-size:16px}.brand-logo{width:48px;height:48px;flex-basis:48px}
  .menu-toggle{display:block;flex:0 0 44px}
- .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:120;background:var(--surface);padding:16px 24px 22px;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 20px 38px rgba(0,0,0,.16);flex-direction:column;align-items:stretch;gap:5px;max-height:calc(100vh - 90px);overflow:auto}
+ .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:120;background:var(--surface)!important;padding:14px 24px 22px;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 20px 38px rgba(0,0,0,.16);flex-direction:column;align-items:stretch;gap:2px;max-height:calc(100vh - 90px);overflow:auto}
+ html[data-theme="dark"] .main-nav{background:var(--surface)!important}
  .main-nav.open{display:flex}
- .main-nav>a:not(.nav-order){justify-content:flex-start;width:100%;padding:11px 14px!important;font-size:14px;border-bottom:0}
- .nav-tools{padding:10px 4px;display:flex;flex-wrap:wrap}
- .nav-order{text-align:center;margin-top:4px}
+ .main-nav>a:not(.nav-order){justify-content:flex-start;width:100%;height:auto;min-height:42px;padding:11px 12px!important;font-size:14px;border-radius:0;border-bottom:1px solid var(--line);border-inline-start:3px solid transparent;background:transparent!important}
+ .main-nav>a:not(.nav-order)::after{display:none!important}
+ .main-nav>a:not(.nav-order).active{border-inline-start-color:var(--red)}
+ html[data-theme="dark"] .main-nav>a:not(.nav-order).active{border-inline-start-color:#ff8874}
+ .nav-tools{padding:12px 0 8px;margin-inline-start:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .nav-order{width:100%;height:40px;min-height:40px;text-align:center;margin-top:2px}
 }
 @media(min-width:851px) and (max-width:1100px){
  .container{width:calc(100% - 56px)}
@@ -348,5 +357,108 @@ html[dir="rtl"] .hero-puller {
     margin-right: auto;
   }
 }
+
+/* Menu Page Cards & Enquiry CTA Buttons */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.menu-item {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.menu-item[hidden] {
+  display: none !important;
+}
+.menu-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+.menu-item img {
+  width: 132px;
+  height: 100%;
+  min-height: 132px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.menu-item-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.menu-item .item-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.menu-item .item-title h4 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0;
+}
+.menu-item .item-title b {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+}
+.menu-item p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 8px 0 14px;
+}
+.menu-item-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+}
+.menu-item-cta {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 11.5px;
+  border-radius: 11px 11px 11px 3px;
+  box-shadow: 0 4px 0 rgba(39, 35, 31, .10), 0 8px 18px rgba(201, 52, 39, .18);
+}
+html[dir="rtl"] .menu-item-cta {
+  border-radius: 11px 11px 3px 11px;
+}
+@media (max-width: 850px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .menu-item {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+    padding: 13px;
+  }
+  .menu-item img {
+    width: 104px;
+    min-height: 120px;
+  }
+  .menu-item .item-title h4 {
+    font-size: 14px;
+  }
+  .menu-item-cta {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+}
+
 
 
